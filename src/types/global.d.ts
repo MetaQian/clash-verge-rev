@@ -196,6 +196,7 @@ interface ILogItem {
   type: string;
   time?: string;
   payload: string;
+  source?: "direct" | "proxy" | "unknown";
 }
 
 type LogLevel = import("tauri-plugin-mihomo-api").LogLevel;

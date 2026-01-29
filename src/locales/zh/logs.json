@@ -5,5 +5,9 @@
   "actions": {
     "showDescending": "按时间倒序",
     "showAscending": "按时间正序"
+  },
+  "column": {
+    "direct": "直连日志",
+    "proxy": "代理日志"
   }
 }

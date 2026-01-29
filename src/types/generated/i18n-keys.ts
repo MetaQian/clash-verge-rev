@@ -112,6 +112,8 @@ export const translationKeys = [
   "logs.page.title",
   "logs.actions.showDescending",
   "logs.actions.showAscending",
+  "logs.column.direct",
+  "logs.column.proxy",
   "profiles.page.actions.updateAll",
   "profiles.page.actions.viewRuntimeConfig",
   "profiles.page.actions.reactivate",

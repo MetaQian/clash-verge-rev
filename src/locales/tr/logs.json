@@ -5,5 +5,9 @@
   "actions": {
     "showDescending": "Newest first",
     "showAscending": "Oldest first"
+  },
+  "column": {
+    "direct": "Direct logs",
+    "proxy": "Proxy logs"
   }
 }
