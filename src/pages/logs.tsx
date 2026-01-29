@@ -3,7 +3,14 @@ import {
   PauseCircleOutlineRounded,
   SwapVertRounded,
 } from "@mui/icons-material";
-import { Box, Button, IconButton, MenuItem } from "@mui/material";
+import {
+  Box,
+  Button,
+  Divider,
+  IconButton,
+  MenuItem,
+  Typography,
+} from "@mui/material";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Virtuoso } from "react-virtuoso";
@@ -74,6 +81,13 @@ const LogPage = () => {
       logOrder: pre.logOrder === "desc" ? "asc" : "desc",
     }));
   };
+
+  // Split logs into two columns: direct vs proxy
+  // Put unknown sources into the Direct column as a safe default
+  const directLogs = filteredLogs.filter(
+    (l) => l.source === "direct" || l.source === "unknown",
+  );
+  const proxyLogs = filteredLogs.filter((l) => l.source === "proxy");
 
   return (
     <BasePage
@@ -169,21 +183,59 @@ const LogPage = () => {
         />
       </Box>
 
-      {filteredLogs.length > 0 ? (
-        <Virtuoso
-          initialTopMostItemIndex={isDescending ? 0 : 999}
-          data={filteredLogs}
-          style={{
-            flex: 1,
-          }}
-          itemContent={(index, item) => (
-            <LogItem value={item} searchState={searchState} />
+      <Box sx={{ display: "flex", flex: 1, overflow: "hidden" }}>
+        <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+          <Typography
+            variant="subtitle2"
+            sx={{ p: 1, textAlign: "center", fontWeight: "bold" }}
+          >
+            {t("logs.column.direct")}
+          </Typography>
+          <Divider />
+          {directLogs.length > 0 ? (
+            <Virtuoso
+              initialTopMostItemIndex={isDescending ? 0 : 999}
+              data={directLogs}
+              style={{
+                flex: 1,
+              }}
+              itemContent={(index, item) => (
+                <LogItem value={item} searchState={searchState} />
+              )}
+              followOutput={isDescending ? false : "smooth"}
+            />
+          ) : (
+            <BaseEmpty />
           )}
-          followOutput={isDescending ? false : "smooth"}
-        />
-      ) : (
-        <BaseEmpty />
-      )}
+        </Box>
+
+        <Divider orientation="vertical" flexItem />
+
+        <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+          <Typography
+            variant="subtitle2"
+            sx={{ p: 1, textAlign: "center", fontWeight: "bold" }}
+          >
+            {t("logs.column.proxy")}
+          </Typography>
+          <Divider />
+          {proxyLogs.length > 0 ? (
+            <Virtuoso
+              initialTopMostItemIndex={isDescending ? 0 : 999}
+              data={proxyLogs}
+              style={{
+                flex: 1,
+              }}
+              itemContent={(index, item) => (
+                <LogItem value={item} searchState={searchState} />
+              )}
+              followOutput={isDescending ? false : "smooth"}
+            />
+          ) : (
+            <BaseEmpty />
+          )}
+        </Box>
+      </Box>
     </BasePage>
   );
 };

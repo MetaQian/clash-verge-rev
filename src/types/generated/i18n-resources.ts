@@ -204,6 +204,10 @@ export interface TranslationResources {
       page: {
         title: string;
       };
+      columns: {
+        direct: string;
+        proxy: string;
+      };
     };
     profiles: {
       components: {

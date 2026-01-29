@@ -230,14 +230,30 @@ export async function getClashLogs() {
     if (result) {
       const [_, _time, type, payload] = result;
       const time = dayjs(_time).format("MM-DD HH:mm:ss");
-      acc.push({ time, type, payload });
+      // Detect source using explicit dial tag (PROXY/DIRECT) or textual marker
+      const hasProxyDial = /(dial\s+PROXY|using\s+PROXY)/i.test(payload);
+      const hasDirectDial = /(dial\s+DIRECT|using\s+DIRECT)/i.test(payload);
+      const source: ILogItem["source"] = hasProxyDial
+        ? "proxy"
+        : hasDirectDial
+          ? "direct"
+          : "unknown";
+      acc.push({ time, type, payload, source });
       return acc;
     }
 
     const result2 = log.match(newRegex);
     if (result2) {
       const [_, time, type, payload] = result2;
-      acc.push({ time, type, payload });
+      // Detect source using explicit dial tag (PROXY/DIRECT) or textual marker
+      const hasProxyDial = /(dial\s+PROXY|using\s+PROXY)/i.test(payload);
+      const hasDirectDial = /(dial\s+DIRECT|using\s+DIRECT)/i.test(payload);
+      const source: ILogItem["source"] = hasProxyDial
+        ? "proxy"
+        : hasDirectDial
+          ? "direct"
+          : "unknown";
+      acc.push({ time, type, payload, source });
     }
     return acc;
   }, []);
